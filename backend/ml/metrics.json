@@ -1,0 +1,9 @@
+{
+  "roc_auc": 0.9976,
+  "precision_class1": 0.9768,
+  "recall_class1": 0.9578,
+  "f1_class1": 0.9672,
+  "trained_at": "2026-07-25T07:38:51.872651",
+  "n_samples": 10000,
+  "n_estimators": 200
+}
