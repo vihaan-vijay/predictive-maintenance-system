@@ -8,26 +8,27 @@ export default function Header({ user, onLogout }) {
 
   return (
     <header className="bg-white/95 backdrop-blur border-b border-[#c3c6d7] sticky top-0 z-50 shadow-sm h-20">
-      <div className="flex justify-between items-center w-full px-6 md:px-10 h-full max-w-[1440px] mx-auto">
-        <div className="flex items-center gap-10">
-          <Link to="/dashboard" className="flex items-center gap-3">
-            <span className="font-extrabold text-2xl tracking-tight text-[#004ac6] font-['Plus_Jakarta_Sans']">
+      <div className="flex justify-between items-center w-full px-4 sm:px-6 md:px-8 h-full max-w-[1440px] mx-auto gap-4">
+        {/* Left Side: Brand Logo & Nav Items in a single line */}
+        <div className="flex items-center gap-6 lg:gap-8 flex-shrink-0">
+          <Link to="/dashboard" className="flex items-center gap-2.5 flex-shrink-0">
+            <span className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#004ac6] font-['Plus_Jakarta_Sans'] whitespace-nowrap">
               NEXA PMMS
             </span>
-            <div className="hidden sm:flex items-center gap-2 bg-[#eceef0] px-3 py-1 rounded-full border border-[#c3c6d7]">
+            <div className="hidden xl:flex items-center gap-2 bg-[#eceef0] px-3 py-1 rounded-full border border-[#c3c6d7] flex-shrink-0">
               <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span>
-              <span className="font-['Space_Mono'] text-[10px] uppercase tracking-widest text-[#434655]">
+              <span className="font-['Space_Mono'] text-[10px] uppercase tracking-widest text-[#434655] whitespace-nowrap">
                 System Online
               </span>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8 h-full">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-6 h-full flex-shrink-0">
             <Link
               to="/dashboard"
-              className={`font-['Inter'] text-sm font-medium transition-colors h-full flex items-center pt-1 border-b-2 ${
+              className={`font-['Inter'] text-sm font-semibold whitespace-nowrap transition-colors h-full flex items-center pt-1 border-b-2 ${
                 isActive('/dashboard')
-                  ? 'border-[#2563eb] text-[#2563eb] font-bold'
+                  ? 'border-[#2563eb] text-[#2563eb]'
                   : 'border-transparent text-[#434655] hover:text-[#2563eb]'
               }`}
             >
@@ -35,9 +36,9 @@ export default function Header({ user, onLogout }) {
             </Link>
             <Link
               to="/fleet"
-              className={`font-['Inter'] text-sm font-medium transition-colors h-full flex items-center pt-1 border-b-2 ${
+              className={`font-['Inter'] text-sm font-semibold whitespace-nowrap transition-colors h-full flex items-center pt-1 border-b-2 ${
                 isActive('/fleet') || location.pathname.startsWith('/inspector')
-                  ? 'border-[#2563eb] text-[#2563eb] font-bold'
+                  ? 'border-[#2563eb] text-[#2563eb]'
                   : 'border-transparent text-[#434655] hover:text-[#2563eb]'
               }`}
             >
@@ -45,9 +46,9 @@ export default function Header({ user, onLogout }) {
             </Link>
             <Link
               to="/studio"
-              className={`font-['Inter'] text-sm font-medium transition-colors h-full flex items-center pt-1 border-b-2 ${
+              className={`font-['Inter'] text-sm font-semibold whitespace-nowrap transition-colors h-full flex items-center pt-1 border-b-2 ${
                 isActive('/studio')
-                  ? 'border-[#2563eb] text-[#2563eb] font-bold'
+                  ? 'border-[#2563eb] text-[#2563eb]'
                   : 'border-transparent text-[#434655] hover:text-[#2563eb]'
               }`}
             >
@@ -55,9 +56,9 @@ export default function Header({ user, onLogout }) {
             </Link>
             <Link
               to="/analytics"
-              className={`font-['Inter'] text-sm font-medium transition-colors h-full flex items-center pt-1 border-b-2 ${
+              className={`font-['Inter'] text-sm font-semibold whitespace-nowrap transition-colors h-full flex items-center pt-1 border-b-2 ${
                 isActive('/analytics')
-                  ? 'border-[#2563eb] text-[#2563eb] font-bold'
+                  ? 'border-[#2563eb] text-[#2563eb]'
                   : 'border-transparent text-[#434655] hover:text-[#2563eb]'
               }`}
             >
@@ -66,34 +67,35 @@ export default function Header({ user, onLogout }) {
           </nav>
         </div>
 
-        <div className="flex items-center gap-5">
-          <div className="relative hidden lg:block">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#737686] text-[20px]">
+        {/* Right Side: Search, Notifications & User Info in a single line */}
+        <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+          <div className="relative hidden xl:block">
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#737686] text-[18px]">
               search
             </span>
             <input
               type="text"
-              placeholder="Search assets (e.g. M-001)..."
-              className="bg-[#f2f4f6] border border-[#c3c6d7] rounded-full pl-10 pr-4 py-2 text-xs w-64 focus:outline-none focus:ring-2 focus:ring-[#2563eb]"
+              placeholder="Search assets..."
+              className="bg-[#f2f4f6] border border-[#c3c6d7] rounded-full pl-9 pr-3 py-1.5 text-xs w-48 xl:w-56 focus:outline-none focus:ring-2 focus:ring-[#2563eb]"
             />
           </div>
 
-          <button className="p-2 text-[#434655] hover:bg-[#f2f4f6] rounded-full transition-all">
-            <span className="material-symbols-outlined text-[22px]">notifications</span>
+          <button className="p-2 text-[#434655] hover:bg-[#f2f4f6] rounded-full transition-all flex-shrink-0">
+            <span className="material-symbols-outlined text-[20px]">notifications</span>
           </button>
 
-          <div className="flex items-center gap-3 pl-3 border-l border-[#c3c6d7]">
-            <div className="text-right hidden sm:block">
-              <p className="text-xs font-bold text-[#191c1e]">
-                {user ? user.name : 'Lead Engineer'}
+          <div className="flex items-center gap-3 pl-3 border-l border-[#c3c6d7] flex-shrink-0">
+            <div className="text-right hidden sm:block whitespace-nowrap">
+              <p className="text-xs font-bold text-[#191c1e] whitespace-nowrap">
+                {user ? user.name : 'Alex Chen'}
               </p>
-              <p className="text-[10px] text-[#505f76] uppercase tracking-wider">
-                {user ? user.role : 'Plant Alpha'}
+              <p className="text-[10px] text-[#505f76] uppercase tracking-wider font-semibold whitespace-nowrap">
+                {user ? user.role : 'Lead Maintenance Engineer'}
               </p>
             </div>
-            <Link to="/login" title="Logout or Switch User" onClick={onLogout}>
-              <div className="w-9 h-9 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-sm shadow-sm cursor-pointer hover:ring-2 hover:ring-[#2563eb]/40 transition-all">
-                {user ? user.name.charAt(0) : 'E'}
+            <Link to="/login" title="Logout or Switch User" onClick={onLogout} className="flex-shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-sm shadow-sm cursor-pointer hover:ring-2 hover:ring-[#2563eb]/40 transition-all flex-shrink-0">
+                {user ? user.name.charAt(0) : 'A'}
               </div>
             </Link>
           </div>
